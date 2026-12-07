@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Finanzas">
+<meta name="theme-color" content="#0c111c">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg">
+<title>Mis Finanzas</title>
+<style>
+:root{--bg:#0c111c;--card:#161e30;--line:#2a3652;--ink:#f6f1e4;--ink2:#c8d2e4;--mute:#9fb0cc;--acc:#f6f1e4;--acc-d:#252e45;--pos:#63d49a;--neg:#ff8f87}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--ink2);padding:env(safe-area-inset-top) 16px 96px;-webkit-font-smoothing:antialiased}
+h1,h2{font-weight:750;color:var(--ink);letter-spacing:-.3px}
+h1{font-size:30px;line-height:1.1;margin:22px 0 24px;letter-spacing:-.6px}
+h2{font-size:18px;margin:0 0 8px;color:var(--ac,var(--ink))}
+h2.sec{font-size:23px;color:var(--ink);margin:28px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.c-ING{--ac:#63d49a}.c-GAS{--ac:#f59e42}.c-BAL{--ac:#5b8def}.c-AMEX{--ac:#e0b93f}.c-MC{--ac:#c3c9d3}.c-QIK{--ac:#5b8def}.c-EFE{--ac:#7fb35f}
+.c-ING,.c-GAS,.c-BAL,.c-AMEX,.c-MC,.c-QIK,.c-EFE{border-left:5px solid var(--ac)}
+.big{font-size:34px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.big2{font-size:19px;color:var(--ac,var(--ink));font-variant-numeric:tabular-nums}
+.muted{color:var(--mute);font-size:13px;line-height:1.4}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.row:last-child{border:0}.row b{color:var(--ink)}.row b.big2{color:var(--ac,var(--ink))}
+.tag{border-radius:6px;padding:2px 7px;font-size:11px;background:#222d46;color:var(--mute);margin-left:8px}
+button,input,select{font:inherit;border-radius:12px;border:1px solid var(--line);padding:11px 12px;background:#0f1626;color:var(--ink)}
+input::placeholder{color:#6f7f9c}
+input,select{width:100%;margin:5px 0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--ac,var(--acc));outline-offset:1px}
+button{background:#222d46;cursor:pointer}
+button.p{background:var(--ac,var(--acc));border-color:var(--ac,var(--acc));color:#0c111c;font-weight:700}
+button.d{background:transparent;border-color:#8a3b3b;color:var(--neg)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0f1626;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+nav button{flex:1;background:none;border:0;color:var(--mute);font-size:12px;padding:10px 2px;border-radius:12px}
+nav button.on{background:var(--acc-d);color:var(--acc);font-weight:700}
+input.num{width:130px;text-align:right;margin:0;font-weight:700}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.cols{display:block}.cols.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}.cols.two>div:first-child{border-right:1px solid #64748b;padding-right:12px}.cols.two>div:last-child{padding-left:12px}.cols.two .row{flex-direction:column;align-items:flex-start;gap:4px}.cols button{padding:4px 8px}
+.cols h2{font-size:16px;color:var(--ink)}
+.c-ING h2,.c-GAS h2,.c-BAL h2{font-size:25px;margin-bottom:10px}
+.c-ING .row:last-child,.c-GAS .row:last-child{font-size:18px;gap:8px}
+.c-ING .row b.big2,.c-GAS .row b.big2{font-size:25px;white-space:nowrap}
+.c-BAL .row{flex-wrap:wrap;gap:6px 8px;padding:6px 0}.c-BAL h2{margin:0}.c-BAL .row b.big2{font-size:25px;white-space:nowrap;margin-left:auto;letter-spacing:-.3px}.tag{white-space:nowrap}.cols.two .tag{display:block;width:max-content;margin:4px 0 0}
+.printonly{display:none}
+@page{margin:0}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{background:var(--bg)}body{padding:14mm 12mm;max-width:700px;margin:0 auto}
+nav,.noprint,button{display:none!important}.printonly{display:block}
+.card{break-inside:avoid}}
+</style></head><body>
+<div id="app"></div>
+<nav><button data-v="dash">Resumen</button><button data-v="cards">Tarjetas de Crédito</button><button data-v="EFE">Efectivo</button><button data-v="set">Ajustes</button></nav>
+<script>
+const CARDS={AMEX:{n:'AmEx Gold',cur:['DOP','USD'],cut:3,due:28},MC:{n:'Mastercard Platinum',cur:['DOP','USD'],cut:3,due:28},QIK:{n:'QIK',cur:['DOP'],cut:6,due:1},EFE:{n:'Gastos en Efectivo',cur:['DOP'],cash:true}};
+const KEY='finanzas_v1';
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{rate:61.37,rateDate:null,exp:[],cycles:[],income:{},cfg:JSON.parse(JSON.stringify(CARDS))};
+for(const k in CARDS)S.cfg[k]=S.cfg[k]||{cut:CARDS[k].cut,due:CARDS[k].due};
+S.inc=S.inc||{};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const $=s=>document.querySelector(s);
+const f=n=>n.toLocaleString('es-DO',{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=(card,cur)=>S.exp.filter(e=>e.card===card&&e.cur===cur&&!e.closed).reduce((a,e)=>a+e.amt,0);
+// próxima ocurrencia de un día del mes (si hoy es ese día cuenta 0 días)
+function daysTo(day){const t=new Date();t.setHours(0,0,0,0);let d=new Date(t.getFullYear(),t.getMonth(),day);if(d<t)d=new Date(t.getFullYear(),t.getMonth()+1,day);return Math.round((d-t)/864e5)}
+function totals(){let t=0;const per={};for(const k in CARDS){let dop=sum(k,'DOP'),usd=CARDS[k].cur.includes('USD')?sum(k,'USD'):0;let v=dop+usd*S.rate;if(k==='QIK')v=v/2;per[k]={dop,usd,v};if(!CARDS[k].cash)t+=v}return{t,per}}
+// Resumen del mes: acumula los ciclos cerrados (sin archivar) y los ingresos. Nada se reinicia solo.
+function flow(){const cards={};let tc=0;for(const k in CARDS){if(CARDS[k].cash)continue;
+  const v=S.cycles.filter(c=>c.card===k&&!c.archived).reduce((a,c)=>a+c.dop+c.usd*(c.rate||S.rate),0)/(k==='QIK'?2:1);cards[k]=v;tc+=v}
+ const cash=S.exp.filter(e=>CARDS[e.card]&&CARDS[e.card].cash).reduce((a,e)=>a+e.amt,0);
+ const inc=S.inc;const ti=(+inc.q1||0)+(+inc.q2||0)+(+inc.extra||0);
+ return{cards,tc,cash,inc,ti,bal:ti-tc-cash}}
+let view='dash',selCard='AMEX';
+function consumo(){const {t,per}=totals();
+ return `<h2 class="sec">Consumos del Ciclo</h2><div class="card"><div class="muted">Total general (DOP)</div><div class="big">$${f(t)}</div></div>`+
+  Object.keys(CARDS).filter(k=>!CARDS[k].cash).map(k=>`<div class="card c-${k}"><h2>${CARDS[k].n}</h2>
+   <div class="row"><span>DOP</span><b>$${f(per[k].dop/(k==='QIK'?2:1))}</b></div>
+   ${CARDS[k].cur.includes('USD')?`<div class="row"><span>USD</span><b>US$${f(per[k].usd)}</b></div>`:''}
+   <div class="row"><b>Total a pagar (DOP)</b><b class="big2">$${f(per[k].v)}</b></div></div>`).join('')}
+function render(){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+ const a=$('#app');
+ if(view==='dash'){
+  const fl=flow(),I=fl.inc;
+  const inp=(key)=>`<input class="num" type="number" inputmode="decimal" step="any" value="${I[key]||''}" placeholder="0.00" onchange="setInc('${key}',this.value)">`;
+  a.innerHTML=`<h1>Resumen del Mes</h1>
+  <div class="card c-ING"><h2>Resumen de Ingresos</h2>
+  <div class="row"><span>Primera Quincena</span>${inp('q1')}</div>
+  <div class="row"><span>Segunda Quincena</span>${inp('q2')}</div>
+  <div class="row"><span>Ingresos Extra</span>${inp('extra')}</div>
+  <div class="row"><b>Total de Ingresos</b><b class="big2">$${f(fl.ti)}</b></div></div>
+  <div class="card c-GAS"><h2>Resumen de Gastos</h2>
+  <div class="row"><span>Gasto Total Tarjetas de Crédito</span><b>$${f(fl.tc)}</b></div>
+  <div class="row"><span>Gasto Total en Efectivo</span><b>$${f(fl.cash)}</b></div>
+  <div class="row"><b>Total de Gastos</b><b class="big2">$${f(fl.tc+fl.cash)}</b></div></div>
+  <div class="card c-BAL"><div class="row"><h2>Balance Restante</h2><b class="big2">$${f(fl.bal)}</b></div></div>
+  <p class="printonly muted">Generado el ${today()}</p>
+  <div class="noprint"><button class="p" onclick="window.print()">Exportar PDF</button> <button class="d" onclick="resetSummary()">Restablecer resumen</button></div>`;
+ }else if(view==='set'){
+  a.innerHTML=`<h1>Ajustes</h1><div class="card"><h2>Tasa USD/DOP</h2><input id="rate" type="number" step="0.01" value="${S.rate}">
+  <div class="muted">${S.rateDate?'Última edición: '+S.rateDate:'Valor inicial, edítalo cuando cambie'}</div>
+  <button class="p" onclick="saveRate()">Actualizar tasa</button><div id="rmsg" class="muted"></div></div>`+
+  Object.keys(CARDS).filter(k=>!CARDS[k].cash).map(k=>`<div class="card c-${k}"><h2>${CARDS[k].n}</h2>Día de corte<input type="number" min="1" max="31" id="c_${k}" value="${S.cfg[k].cut}">Día límite de pago<input type="number" min="1" max="31" id="d_${k}" value="${S.cfg[k].due}"></div>`).join('')+
+  `<button class="p" onclick="saveCfg()">Guardar fechas</button>`;
+ }else{const k=view==='cards'?selCard:view,c=CARDS[k];
+  const list=S.exp.filter(e=>e.card===k&&!e.closed).sort((x,y)=>y.date.localeCompare(x.date));
+  const tot=sum(k,'DOP')+sum(k,'USD')*S.rate, two=c.cur.length>1;
+  const line=e=>`<div class="row"><span>${esc(e.con)}<span class="tag">${e.date}</span></span><span>${e.cur==='USD'?'US$':'$'}${f(e.amt)} <button onclick="del('${e.id}')">✕</button></span></div>`;
+  const col=x=>`<div><h2>${x}</h2>${list.filter(e=>e.cur===x).map(line).join('')||'<div class="muted">Sin gastos</div>'}<div class="row"><b>Total ${x}</b><b>${x==='USD'?'US$':'$'}${f(sum(k,x))}</b></div></div>`;
+  const pre=view==='cards'?`<h1>Tarjetas de Crédito</h1>${consumo()}<h2 class="sec">Registro de gastos</h2><select onchange="selCard=this.value;render()">${Object.keys(CARDS).filter(x=>!CARDS[x].cash).map(x=>`<option value="${x}"${x===selCard?' selected':''}>${CARDS[x].n}</option>`).join('')}</select>`:`<h1>${c.n}</h1>`;
+  a.innerHTML=`${pre}
+  <div class="card c-${k}"><div class="muted">${c.cash?'Total gastado (DOP)':'Total a pagar (DOP)'}</div><div class="big">$${f(tot)}</div>
+  ${c.cash?'':`<div class="muted">Fecha de corte: día ${S.cfg[k].cut} · Fecha límite de pago: día ${S.cfg[k].due}</div>`}</div>
+  <div class="card c-${k}"><h2>Nuevo gasto</h2>
+  <input id="con" placeholder="Concepto"><input id="amt" type="number" inputmode="decimal" step="0.01" placeholder="Monto">
+  <select id="cur">${c.cur.map(x=>`<option>${x}</option>`).join('')}</select><input id="dt" type="date" value="${today()}">
+  <button class="p" onclick="addExp('${k}')">Agregar</button></div>
+  <div class="card c-${k}"><h2>Gastos del ciclo</h2><div class="cols ${two?'two':''}">${c.cur.map(col).join('')}</div>
+  ${c.cash?`<button class="d" onclick="resetCash()">Restablecer</button>`:`<button class="d" onclick="closeCycle('${k}')">Cerrar ciclo</button>`}</div>`;
+ }}
+function addExp(k){const con=$('#con').value.trim(),amt=parseFloat($('#amt').value);if(!con||!(amt>0))return alert('Concepto y monto válidos');
+ S.exp.push({id:Date.now()+'',card:k,con,amt,cur:$('#cur').value,date:$('#dt').value||today(),closed:false});save();render()}
+function del(id){S.exp=S.exp.filter(e=>e.id!==id);save();render()}
+function closeCycle(k){
+ if(!confirm('¿Cerrar el ciclo de '+CARDS[k].n+'? Su total se llevará al Resumen del Mes.'))return;
+ S.cycles.push({card:k,date:today(),dop:sum(k,'DOP'),usd:sum(k,'USD'),rate:S.rate,items:S.exp.filter(e=>e.card===k&&!e.closed)});
+ S.exp.forEach(e=>{if(e.card===k)e.closed=true});save();render()}
+function setInc(key,v){S.inc[key]=parseFloat(v)||0;save();render()}
+function resetSummary(){if(!confirm('¿Restablecer el resumen? Se borran los ingresos, los totales de tarjetas enviados al resumen y los gastos en efectivo.'))return;
+ S.cycles.forEach(c=>c.archived=true);S.inc={};S.exp=S.exp.filter(e=>!CARDS[e.card].cash);save();render()}
+function resetCash(){if(!confirm('¿Restablecer Gastos en Efectivo? Se borran todos los gastos de esta pestaña.'))return;
+ S.exp=S.exp.filter(e=>!CARDS[e.card].cash);save();render()}
+function saveRate(){const r=parseFloat($('#rate').value);if(!(r>0))return;S.rate=r;S.rateDate=new Date().toLocaleString('es-DO');save();$('#rmsg').textContent='Tasa guardada';}
+function saveCfg(){for(const k in CARDS){if(CARDS[k].cash)continue;S.cfg[k].cut=+$('#c_'+k).value;S.cfg[k].due=+$('#d_'+k).value}save();alert('Guardado')}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+</script></body></html>
