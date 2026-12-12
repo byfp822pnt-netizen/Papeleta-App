@@ -2,60 +2,123 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="En Olla">
-<meta name="theme-color" content="#0c111c">
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png">
-<title>En Olla</title>
+<meta name="apple-mobile-web-app-title" content="Papeleta">
+<meta name="theme-color" content="#10111e">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="papeleta-180.png"><link rel="icon" type="image/png" href="papeleta-180.png">
+<title>Papeleta</title>
 <style>
-:root{--bg:#0c111c;--card:#161e30;--line:#2a3652;--ink:#f6f1e4;--ink2:#c8d2e4;--mute:#9fb0cc;--acc:#f6f1e4;--acc-d:#252e45;--pos:#63d49a;--neg:#ff8f87}
+:root{color-scheme:dark;--bg:#10111e;--ink:#fffaf6;--mute:#acadc5;--line:#ffffff17;--pink:#ffadc2;--pos:#79ebc3;--neg:#ff99ad;--gold:#ffda84;--ac:var(--pink)}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--ink2);padding:env(safe-area-inset-top) 16px 96px;-webkit-font-smoothing:antialiased}
-h1,h2{font-weight:750;color:var(--ink);letter-spacing:-.3px}
-h1{font-size:30px;line-height:1.1;margin:22px 0 24px;letter-spacing:-.6px}
-h2{font-size:18px;margin:0 0 8px;color:var(--ac,var(--ink))}
-h2.sec{font-size:23px;color:var(--ink);margin:28px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
-.c-ING{--ac:#63d49a}.c-GAS{--ac:#f59e42}.c-BAL{--ac:#5b8def}.c-AMEX{--ac:#e0b93f}.c-MC{--ac:#c3c9d3}.c-QIK{--ac:#5b8def}.c-EFE{--ac:#7fb35f}
-.c-ING,.c-GAS,.c-BAL,.c-AMEX,.c-MC,.c-QIK,.c-EFE{border-left:5px solid var(--ac)}
-.big{font-size:34px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
-.big2{font-size:19px;color:var(--ac,var(--ink));font-variant-numeric:tabular-nums}
-.muted{color:var(--mute);font-size:13px;line-height:1.4}
-.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.row:last-child{border:0}.row b{color:var(--ink)}.row b.big2{color:var(--ac,var(--ink))}
-.tag{border-radius:6px;padding:2px 7px;font-size:11px;background:#222d46;color:var(--mute);margin-left:8px}
-button,input,select{font:inherit;border-radius:12px;border:1px solid var(--line);padding:11px 12px;background:#0f1626;color:var(--ink)}
-input::placeholder{color:#6f7f9c}
-input,select{width:100%;margin:5px 0}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--ac,var(--acc));outline-offset:1px}
-button{background:#222d46;cursor:pointer}
-button.p{background:var(--ac,var(--acc));border-color:var(--ac,var(--acc));color:#0c111c;font-weight:700}
-button.d{background:transparent;border-color:#8a3b3b;color:var(--neg)}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0f1626;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
-nav button{flex:1;background:none;border:0;color:var(--mute);font-size:12px;padding:10px 2px;border-radius:12px}
-nav button.on{background:var(--acc-d);color:var(--acc);font-weight:700}
-input.num{width:130px;text-align:right;margin:0;font-weight:700}
-input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}input[type=number]{-moz-appearance:textfield;appearance:textfield}
-.cols{display:block}.cols.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}.cols.two>div:first-child{border-right:1px solid #64748b;padding-right:12px}.cols.two>div:last-child{padding-left:12px}.cols.two .row{flex-direction:column;align-items:flex-start;gap:4px}.cols button{padding:4px 8px}
-.cols h2{font-size:16px;color:var(--ink)}
-.c-ING h2,.c-GAS h2,.c-BAL h2{font-size:25px;margin-bottom:10px}
-.c-ING .row:last-child,.c-GAS .row:last-child{font-size:18px;gap:8px}
-.c-ING .row b.big2,.c-GAS .row b.big2{font-size:25px;white-space:nowrap}
-.c-BAL .row{flex-wrap:wrap;gap:6px 8px;padding:6px 0}.c-BAL h2{margin:0}.c-BAL .row b.big2{font-size:25px;white-space:nowrap;margin-left:auto;letter-spacing:-.3px}.tag{white-space:nowrap}.cols.two .tag{display:block;width:max-content;margin:4px 0 0}
+body{background:radial-gradient(ellipse 580px 360px at 67% 0,#33213988,transparent),var(--bg);background-repeat:no-repeat;margin:0;color:#d8d8e9;font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+#app{max-width:660px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) clamp(12px,4vw,22px) calc(112px + env(safe-area-inset-bottom))}
+h1,h2,.big,.big2{color:var(--ink);margin:0;font-weight:750;letter-spacing:-.035em}
+h1{position:relative;font-size:clamp(22px,6.6vw,34px);line-height:1.15;padding:8px 70px 8px 2px;margin:0 0 16px}
+h1:before{content:'PAPELETA';display:block;color:var(--pink);font-size:12px;font-weight:850;letter-spacing:.19em;margin-bottom:6px}
+h1:after{content:'';position:absolute;top:50%;right:0;transform:translateY(-50%);width:58px;height:58px;border-radius:16px;background:url(papeleta-180.png) center/cover no-repeat;box-shadow:0 0 0 1px #ffadc255,0 4px 18px #0008}
+h2{display:flex;align-items:center;gap:10px;font-size:clamp(17px,4.8vw,21px);margin-bottom:10px}
+.sec{margin:24px 0 12px;font-size:21px}
+.card{border:1px solid #ffffff14;border-radius:22px;margin:14px 0;padding:clamp(14px,4.3vw,22px);background:#1b1d30;box-shadow:0 6px 22px #05051526,inset 0 1px #ffffff06}
+.card{background:linear-gradient(115deg,color-mix(in srgb,var(--ac) 7%,transparent),transparent 58%) #1b1d30}
+.c-ING,.c-EFE{--ac:var(--pos)}.c-GAS{--ac:var(--pink)}.c-AMEX,.c-BAL{--ac:var(--gold)}.c-MC{--ac:#c7cbd4}.c-QIK{--ac:#8ecfff}
+svg{width:21px;height:21px;flex:none;vertical-align:middle}
+.card h2 svg{width:34px;height:34px;padding:7px;background:#ffffff10;background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac);border-radius:12px}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:none;padding-bottom:0}
+.row b{color:var(--ink);margin-left:auto;overflow-wrap:anywhere}
+.row>b:first-child{margin-left:0}
+.row>.big2,.big{font-size:clamp(19px,5.2vw,26px);color:var(--ac);line-height:1.2}
+.big{font-size:32px;margin:6px 0;overflow-wrap:anywhere}
+.c-BAL,.hero{background:repeating-radial-gradient(ellipse 125px 150px at 98% 200%,transparent 0 8px,#ffdf9b16 9px 10px,transparent 11px 14px),linear-gradient(115deg,#443441,#2c2233);border-color:#ffd78b44;--ac:var(--gold)}
+.c-BAL h2,.c-BAL .row{margin:0;padding:0}
+.c-BAL .row b{font-size:clamp(21px,5.6vw,28px);text-shadow:0 1px 4px #221623}
+.credit{color:var(--pos)}.c-BAL.deficit .row b{color:var(--neg)}
+.muted,.tag{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:11px;margin:4px 6px;padding:3px 6px;background:#ffffff0b;border-radius:6px}
+button,input,select{font:inherit;font-size:16px;color:var(--ink);background:#111322;border:1px solid #ffffff1c;border-radius:12px;padding:11px 12px;min-height:44px;min-width:0}
+input,select{display:block;width:100%;margin:6px 0 10px}
+input::placeholder{color:#979ab4;opacity:1}
+input.num{width:45%;max-width:190px;margin:0;text-align:right;font-weight:650}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:650;cursor:pointer;background:#ffffff08;touch-action:manipulation;transition:transform .15s,background-color .15s}
+button:active{transform:scale(.97)}
+button.p{background:var(--ac);color:#131528;border-color:transparent}
+button.d{color:var(--neg);border-color:#ff98ab42;background:#ff94b007}
+button svg{width:17px;height:17px}
+.card>button,#app>button{width:100%;margin-top:10px}
+.extra-form{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.extra-form input{flex:1 1 100px;margin:0;padding:10px}
+.extra-form #extraCon{flex-basis:100%}
+.extra-form button{flex:auto;padding:10px 8px}
+.entry,.cols .row{font-size:14px;overflow-wrap:anywhere}
+.entry button,.cols button{color:var(--mute);padding:4px;min-width:36px;min-height:36px;border-radius:50%}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:auto;padding:10px 7px;font-size:13px}
+.cashback{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.cashback input{width:21px;height:21px;min-height:0;margin:0;accent-color:var(--pos)}
+.cols.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols.two>div:first-child{border-right:1px solid var(--line);padding-right:10px}
+.cols.two>div:last-child{padding-left:10px}
+.cols.two .row{flex-direction:column;align-items:flex-start;gap:4px}
+.cols.two .row b,.cols.two .tag{margin-left:0}
+.cols.two .tag{display:block;width:fit-content}
+.cols h2{font-size:15px;color:var(--ac)}
+nav{position:fixed;bottom:0;left:0;right:0;margin:auto;max-width:660px;display:flex;background:#161726f5;backdrop-filter:blur(18px);border-top:1px solid #ffffff21;padding:7px 8px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -8px 26px #0a0a1840}
+nav button{flex:1;flex-direction:column;font-size:12px;background:none;color:var(--mute);border:none;padding:7px 0;gap:4px;border-radius:16px}
+nav svg{width:22px;height:22px}
+nav button.on{background:#ffacc119;color:var(--pink)}
+@media(min-width:661px){nav{bottom:14px;border:1px solid #ffffff21;border-radius:23px;max-width:616px}#app{padding-top:30px}}
+@media(max-width:380px){.row{font-size:14px}.extra-form button{font-size:13px}.extra-form input{flex-basis:92px}.extra-form button svg{display:none}h1{background-size:23% auto}}
+@media(hover:hover){button:hover{filter:brightness(1.12);border-color:#ffffff55}}
 .printonly{display:none}
-@page{margin:0}
-@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-html,body{background:var(--bg)}body{padding:14mm 12mm;max-width:700px;margin:0 auto}
-nav,.noprint,button{display:none!important}.printonly{display:block}
-.card{break-inside:avoid}}
+@page{margin:12mm}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}#app{padding:0}nav,.noprint,button{display:none!important}.printonly{display:block}.card{break-inside:avoid;box-shadow:none}}
+
+.c-AMEX,.c-MC,.c-QIK{
+ position:relative;overflow:hidden;
+ border-color:color-mix(in srgb,var(--ac) 42%,transparent);
+ background:linear-gradient(115deg,color-mix(in srgb,var(--ac) 12%,transparent),transparent 62%) #1b1d30;
+}
+.c-AMEX:before,.c-MC:before,.c-QIK:before{
+ content:"";position:absolute;left:0;top:15px;bottom:15px;width:4px;
+ border-radius:0 5px 5px 0;background:var(--ac);
+ box-shadow:0 0 12px color-mix(in srgb,var(--ac) 48%,transparent);
+}
+.c-AMEX h2,.c-MC h2,.c-QIK h2{color:var(--ac)}
+.c-AMEX>h2:after,.c-MC>h2:after,.c-QIK>h2:after{
+ margin-left:auto;flex:none;font-size:10px;font-weight:850;letter-spacing:.12em;
+ padding:4px 7px;border:1px solid color-mix(in srgb,var(--ac) 42%,transparent);
+ border-radius:999px;background:color-mix(in srgb,var(--ac) 10%,transparent);color:var(--ac);
+}
+.c-AMEX>h2:after{content:"GOLD"}
+.c-MC>h2:after{content:"PLATINUM"}
+.c-QIK>h2:after{content:"QIK"}
+#extraRow{flex-wrap:nowrap;gap:4px}
+#extraRow .num{flex:none}
+#extraPlus{margin-left:auto;flex:none;position:relative;min-height:24px;height:24px;width:24px;padding:0;border-radius:50%;color:var(--pos);background:#79ebc31a;border-color:#79ebc355;display:inline-grid;place-items:center;appearance:none;line-height:0}
+#extraPlus svg{display:block;width:16px;height:16px}
+#extraPlus::after{content:"";position:absolute;inset:-10px -4px -10px -10px}
+#extraTotal[readonly]{cursor:pointer}
+#extraDialog{width:min(360px,92vw);border-radius:18px;background:#25263a;color:var(--ink);border:1px solid var(--line);padding:20px;max-height:80vh}
+#extraDialog::backdrop{background:#050515cc}
+#extraDialog details{margin-top:16px}
+#extraDialog summary{cursor:pointer;color:var(--mute)}
+@media(max-width:350px){#extraRow span{font-size:13px}}
 </style></head><body>
 <div id="app"></div>
-<nav><button data-v="dash">Resumen</button><button data-v="cards">Tarjetas de Crédito</button><button data-v="EFE">Efectivo</button><button data-v="set">Ajustes</button></nav>
+<nav><button data-v="dash" aria-label="Resumen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Resumen</button><button data-v="cards" aria-label="Tarjetas de Crédito"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM2 10h20M6 15h4"/></svg>Tarjetas</button><button data-v="EFE" aria-label="Efectivo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8V5Q20 3 18 3L5 6q-2 .5-2 3v9q0 2 2 2h15V8H4m17 4h-5a2 2 0 0 0 0 4h5z"/></svg>Efectivo</button><button data-v="set" aria-label="Ajustes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3m6 0h9M3 17h9m6 0h3M6 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0M12 17a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg>Ajustes</button></nav>
 <script>
 const CARDS={AMEX:{n:'AmEx Gold',cur:['DOP','USD'],cut:3,due:28},MC:{n:'Mastercard Platinum',cur:['DOP','USD'],cut:3,due:28},QIK:{n:'QIK',cur:['DOP'],cut:6,due:1},EFE:{n:'Gastos en Efectivo',cur:['DOP'],cash:true}};
 const KEY='finanzas_v1';
 let S=JSON.parse(localStorage.getItem(KEY)||'null')||{rate:61.37,rateDate:null,exp:[],cycles:[],income:{},cfg:JSON.parse(JSON.stringify(CARDS))};
 for(const k in CARDS)S.cfg[k]=S.cfg[k]||{cut:CARDS[k].cut,due:CARDS[k].due};
 S.inc=S.inc||{};
+// La versión anterior solo guardaba el total acumulado.
+if(!Array.isArray(S.inc.extras)){
+ const prev=Number(S.inc.extra);
+ S.inc.extras=Number.isFinite(prev)&&prev?[{amt:prev,con:'Acumulado anterior'}]:[];
+ delete S.inc.extra;
+}
 const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
 const $=s=>document.querySelector(s);
 const f=n=>n.toLocaleString('es-DO',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -69,66 +132,127 @@ function totals(){let t=0;const per={};for(const k in CARDS){let dop=sum(k,'DOP'
 function flow(){const cards={};let tc=0;for(const k in CARDS){if(CARDS[k].cash)continue;
   const v=S.cycles.filter(c=>c.card===k&&!c.archived).reduce((a,c)=>a+c.dop+c.usd*(c.rate||S.rate),0)/(k==='QIK'?2:1);cards[k]=v;tc+=v}
  const cash=S.exp.filter(e=>CARDS[e.card]&&CARDS[e.card].cash).reduce((a,e)=>a+e.amt,0);
- const inc=S.inc;const ti=(+inc.q1||0)+(+inc.q2||0)+(+inc.extra||0);
- return{cards,tc,cash,inc,ti,bal:ti-tc-cash}}
+ const inc=S.inc,extra=inc.extras.reduce((total,e)=>total+e.amt,0);
+ const ti=(+inc.q1||0)+(+inc.q2||0)+extra;
+ return{cards,tc,cash,inc,extra,ti,bal:ti-tc-cash}}
 let view='dash',selCard='AMEX';
 function consumo(){const {t,per}=totals();
- return `<h2 class="sec">Consumos del Ciclo</h2><div class="card"><div class="muted">Total general (DOP)</div><div class="big">$${f(t)}</div></div>`+
-  Object.keys(CARDS).filter(k=>!CARDS[k].cash).map(k=>`<div class="card c-${k}"><h2>${CARDS[k].n}</h2>
+ return `<h2 class="sec">Consumos del Ciclo</h2><div class="card hero"><div class="muted">Total general (DOP)</div><div class="big">$${f(t)}</div></div>`+
+  Object.keys(CARDS).filter(k=>!CARDS[k].cash).map(k=>`<div class="card c-${k}"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM2 10h20M6 15h4"/></svg>${CARDS[k].n}</h2>
    <div class="row"><span>DOP</span><b>$${f(per[k].dop/(k==='QIK'?2:1))}</b></div>
    ${CARDS[k].cur.includes('USD')?`<div class="row"><span>USD</span><b>US$${f(per[k].usd)}</b></div>`:''}
-   <div class="row"><b>Total a pagar (DOP)</b><b class="big2">$${f(per[k].v)}</b></div></div>`).join('')}
+   <div class="row"><b>${per[k].v<0?'Saldo a favor':'Total a pagar'} (DOP)</b><b class="big2">$${f(Math.abs(per[k].v))}</b></div></div>`).join('')}
 function render(){
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+ document.querySelectorAll('nav button').forEach(b=>{
+  const active=b.dataset.v===view;
+  b.classList.toggle('on',active);
+  b.setAttribute('aria-current',active?'page':'false');
+ });
  const a=$('#app');
  if(view==='dash'){
   const fl=flow(),I=fl.inc;
-  const inp=(key)=>`<input class="num" type="number" inputmode="decimal" step="any" value="${I[key]||''}" placeholder="0.00" onchange="setInc('${key}',this.value)">`;
+  const inp=(key)=>`<input class="num" aria-label="${key==='q1'?'Primera':'Segunda'} quincena" type="number" inputmode="decimal" step="any" value="${I[key]||''}" placeholder="0.00" onchange="setInc('${key}',this.value)">`;
   a.innerHTML=`<h1>Resumen del Mes</h1>
-  <div class="card c-ING"><h2>Resumen de Ingresos</h2>
+  <div class="card c-ING"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 7v11h11"/></svg>Resumen de Ingresos</h2>
   <div class="row"><span>Primera Quincena</span>${inp('q1')}</div>
   <div class="row"><span>Segunda Quincena</span>${inp('q2')}</div>
-  <div class="row"><span>Ingresos Extra</span>${inp('extra')}</div>
+  <div class="row" id="extraRow"><span>Ingresos Extra</span>
+   <button id="extraPlus" aria-label="Sumar ingreso extra" title="Sumar ingreso extra" onclick="openExtra()"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8H13M8 3V13"/></svg></button>
+   <input class="num" id="extraTotal" aria-label="Ingresos extra acumulados" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00"
+    value="${I.extras.length?fl.extra.toFixed(2):''}" ${I.extras.length?'readonly onclick="openExtra()"':'onchange="firstExtra(this)" onkeydown="if(event.key===&quot;Enter&quot;)this.blur()"'}>
+  </div>
+  <dialog id="extraDialog" aria-labelledby="extraTitle" class="noprint">
+   <form onsubmit="event.preventDefault();addExtra()">
+    <h2 id="extraTitle">Sumar ingreso extra</h2>
+    <label>Monto (DOP)<input id="extraAmt" type="number" inputmode="decimal" min="0.01" step="0.01" required autofocus placeholder="0.00"></label>
+    <div class="actions"><button type="button" onclick="$('#extraDialog').close()">Cancelar</button><button class="p">Sumar</button></div>
+   </form>
+   <div id="extraList"></div>
+  </dialog>
   <div class="row"><b>Total de Ingresos</b><b class="big2">$${f(fl.ti)}</b></div></div>
-  <div class="card c-GAS"><h2>Resumen de Gastos</h2>
+  <div class="card c-GAS"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>Resumen de Gastos</h2>
   <div class="row"><span>Gasto Total Tarjetas de Crédito</span><b>$${f(fl.tc)}</b></div>
   <div class="row"><span>Gasto Total en Efectivo</span><b>$${f(fl.cash)}</b></div>
   <div class="row"><b>Total de Gastos</b><b class="big2">$${f(fl.tc+fl.cash)}</b></div></div>
-  <div class="card c-BAL"><div class="row"><h2>Balance Restante</h2><b class="big2">$${f(fl.bal)}</b></div></div>
+  <div class="card c-BAL${fl.bal<0?' deficit':''}" ><div class="row"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8V5Q20 3 18 3L5 6q-2 .5-2 3v9q0 2 2 2h15V8H4m17 4h-5a2 2 0 0 0 0 4h5z"/></svg>Balance Restante</h2><b class="big2">$${f(fl.bal)}</b></div></div>
   <p class="printonly muted">Generado el ${today()}</p>
-  <div class="noprint"><button class="p" onclick="window.print()">Exportar PDF</button> <button class="d" onclick="resetSummary()">Restablecer resumen</button></div>`;
+  <div class="noprint actions"><button class="p" onclick="window.print()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Exportar PDF</button> <button class="d" onclick="resetSummary()">Restablecer resumen</button></div>`;
  }else if(view==='set'){
-  a.innerHTML=`<h1>Ajustes</h1><div class="card"><h2>Tasa USD/DOP</h2><input id="rate" type="number" step="0.01" value="${S.rate}">
+  a.innerHTML=`<h1>Ajustes</h1><div class="card"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg>Tasa USD/DOP</h2><input id="rate" type="number" step="0.01" value="${S.rate}">
   <div class="muted">${S.rateDate?'Última edición: '+S.rateDate:'Valor inicial, edítalo cuando cambie'}</div>
   <button class="p" onclick="saveRate()">Actualizar tasa</button><div id="rmsg" class="muted"></div></div>`+
-  Object.keys(CARDS).filter(k=>!CARDS[k].cash).map(k=>`<div class="card c-${k}"><h2>${CARDS[k].n}</h2>Día de corte<input type="number" min="1" max="31" id="c_${k}" value="${S.cfg[k].cut}">Día límite de pago<input type="number" min="1" max="31" id="d_${k}" value="${S.cfg[k].due}"></div>`).join('')+
+  Object.keys(CARDS).filter(k=>!CARDS[k].cash).map(k=>`<div class="card c-${k}"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM2 10h20M6 15h4"/></svg>${CARDS[k].n}</h2>Día de corte<input type="number" min="1" max="31" id="c_${k}" value="${S.cfg[k].cut}">Día límite de pago<input type="number" min="1" max="31" id="d_${k}" value="${S.cfg[k].due}"></div>`).join('')+
   `<button class="p" onclick="saveCfg()">Guardar fechas</button>`;
  }else{const k=view==='cards'?selCard:view,c=CARDS[k];
   const list=S.exp.filter(e=>e.card===k&&!e.closed).sort((x,y)=>y.date.localeCompare(x.date));
   const tot=sum(k,'DOP')+sum(k,'USD')*S.rate, two=c.cur.length>1;
-  const line=e=>`<div class="row"><span>${esc(e.con)}<span class="tag">${e.date}</span></span><span>${e.cur==='USD'?'US$':'$'}${f(e.amt)} <button onclick="del('${e.id}')">✕</button></span></div>`;
+  const line=e=>`<div class="row"><span>${esc(e.con)}<span class="tag">${e.date}</span></span><span class="${e.amt<0?'credit':''}">${e.cur==='USD'?'US$':'$'}${f(e.amt)} <button aria-label="Eliminar movimiento" onclick="del('${e.id}')">✕</button></span></div>`;
   const col=x=>`<div><h2>${x}</h2>${list.filter(e=>e.cur===x).map(line).join('')||'<div class="muted">Sin gastos</div>'}<div class="row"><b>Total ${x}</b><b>${x==='USD'?'US$':'$'}${f(sum(k,x))}</b></div></div>`;
   const pre=view==='cards'?`<h1>Tarjetas de Crédito</h1>${consumo()}<h2 class="sec">Registro de gastos</h2><select onchange="selCard=this.value;render()">${Object.keys(CARDS).filter(x=>!CARDS[x].cash).map(x=>`<option value="${x}"${x===selCard?' selected':''}>${CARDS[x].n}</option>`).join('')}</select>`:`<h1>${c.n}</h1>`;
   a.innerHTML=`${pre}
-  <div class="card c-${k}"><div class="muted">${c.cash?'Total gastado (DOP)':'Total a pagar (DOP)'}</div><div class="big">$${f(tot)}</div>
+  <div class="card c-${k}"><div class="muted">${c.cash?'Total gastado (DOP)':tot<0?'Saldo a favor (DOP)':'Total a pagar (DOP)'}</div><div class="big">$${f(Math.abs(tot))}</div>
   ${c.cash?'':`<div class="muted">Fecha de corte: día ${S.cfg[k].cut} · Fecha límite de pago: día ${S.cfg[k].due}</div>`}</div>
-  <div class="card c-${k}"><h2>Nuevo gasto</h2>
+  <div class="card c-${k}"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>${c.cash?'Nuevo gasto':'Nuevo movimiento'}</h2>
   <input id="con" placeholder="Concepto"><input id="amt" type="number" inputmode="decimal" step="0.01" placeholder="Monto">
+  ${c.cash?'':`<label class="cashback"><input type="checkbox" id="credit" onchange="toggleCredit(this.checked)">Cashback</label>
+  <div class="muted">Escribe un monto negativo o marca Cashback para descontarlo del total.</div>`}
   <select id="cur">${c.cur.map(x=>`<option>${x}</option>`).join('')}</select><input id="dt" type="date" value="${today()}">
   <button class="p" onclick="addExp('${k}')">Agregar</button></div>
-  <div class="card c-${k}"><h2>Gastos del ciclo</h2><div class="cols ${two?'two':''}">${c.cur.map(col).join('')}</div>
+  <div class="card c-${k}"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h12M4 18h8"/></svg>Gastos del ciclo</h2><div class="cols ${two?'two':''}">${c.cur.map(col).join('')}</div>
   ${c.cash?`<button class="d" onclick="resetCash()">Restablecer</button>`:`<button class="d" onclick="closeCycle('${k}')">Cerrar ciclo</button>`}</div>`;
  }}
-function addExp(k){const con=$('#con').value.trim(),amt=parseFloat($('#amt').value);if(!con||!(amt>0))return alert('Concepto y monto válidos');
+function toggleCredit(checked){
+ const input=$('#amt');
+ if(input.value)input.value=(checked?-1:1)*Math.abs(input.valueAsNumber);
+}
+function addExp(k){
+ const cash=CARDS[k].cash,raw=$('#amt').valueAsNumber;
+ const amt=!cash&&$('#credit').checked?-Math.abs(raw):raw;
+ const con=$('#con').value.trim()||(!cash&&amt<0?'Cashback':'');
+ if(!Number.isFinite(amt)||amt===0||(cash&&amt<0))return alert(cash?'Ingresa un monto positivo.':'Ingresa un monto distinto de cero.');
+ if(!con)return alert('Ingresa el concepto del gasto.');
  S.exp.push({id:Date.now()+'',card:k,con,amt,cur:$('#cur').value,date:$('#dt').value||today(),closed:false});save();render()}
 function del(id){S.exp=S.exp.filter(e=>e.id!==id);save();render()}
 function closeCycle(k){
  if(!confirm('¿Cerrar el ciclo de '+CARDS[k].n+'? Su total se llevará al Resumen del Mes.'))return;
  S.cycles.push({card:k,date:today(),dop:sum(k,'DOP'),usd:sum(k,'USD'),rate:S.rate,items:S.exp.filter(e=>e.card===k&&!e.closed)});
  S.exp.forEach(e=>{if(e.card===k)e.closed=true});save();render()}
-function setInc(key,v){S.inc[key]=parseFloat(v)||0;save();render()}
+function firstExtra(input){
+ if(S.inc.extras.length||!input.value)return;
+ if(!input.checkValidity()){input.reportValidity();return}
+ S.inc.extras.push({amt:input.valueAsNumber,date:today()});
+ save();
+ input.readOnly=true;
+ input.value=input.valueAsNumber.toFixed(2);
+ input.onclick=openExtra;
+ refreshIncome()
+}
+function refreshIncome(){
+ const fl=flow();
+ $('.c-ING .big2').textContent='$'+f(fl.ti);
+ $('.c-BAL .big2').textContent='$'+f(fl.bal);
+ $('.c-BAL').classList.toggle('deficit',fl.bal<0)
+}
+function openExtra(){
+ const extras=S.inc.extras;
+ $('#extraList').innerHTML=extras.length?`<details><summary>Ver ingresos (${extras.length})</summary>
+ ${extras.map((e,i)=>`<div class="row entry"><span>${esc(e.date||'Anterior')}</span><b>$${f(e.amt)}</b><button aria-label="Eliminar ingreso ${i+1}" onclick="removeExtra(${i})">✕</button></div>`).reverse().join('')}</details>`:'';
+ $('#extraAmt').value='';
+ $('#extraDialog').showModal()
+}
+function addExtra(){
+ const amt=$('#extraAmt').valueAsNumber;
+ if(!Number.isFinite(amt)||amt<=0)return;
+ S.inc.extras.push({amt,date:today()});
+ $('#extraDialog').close();save();render()
+}
+function removeExtra(i){
+ if(!confirm('¿Eliminar este ingreso de $'+f(S.inc.extras[i].amt)+'?'))return;
+ $('#extraDialog').close();S.inc.extras.splice(i,1);save();render()
+}
+function setInc(key,v){S.inc[key]=parseFloat(v)||0;save();refreshIncome()}
 function resetSummary(){if(!confirm('¿Restablecer el resumen? Se borran los ingresos, los totales de tarjetas enviados al resumen y los gastos en efectivo.'))return;
- S.cycles.forEach(c=>c.archived=true);S.inc={};S.exp=S.exp.filter(e=>!CARDS[e.card].cash);save();render()}
+ S.cycles.forEach(c=>c.archived=true);S.inc={extras:[]};S.exp=S.exp.filter(e=>!CARDS[e.card].cash);save();render()}
 function resetCash(){if(!confirm('¿Restablecer Gastos en Efectivo? Se borran todos los gastos de esta pestaña.'))return;
  S.exp=S.exp.filter(e=>!CARDS[e.card].cash);save();render()}
 function saveRate(){const r=parseFloat($('#rate').value);if(!(r>0))return;S.rate=r;S.rateDate=new Date().toLocaleString('es-DO');save();$('#rmsg').textContent='Tasa guardada';}

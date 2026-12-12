@@ -1,1 +1,25 @@
-{"name": "En Olla", "short_name": "En Olla", "start_url": "./index.html", "display": "standalone", "background_color": "#0c111c", "theme_color": "#0c111c", "icons": [{"src": "icon-180.png", "sizes": "180x180", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+{
+  "name": "Papeleta",
+  "short_name": "Papeleta",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#10111e",
+  "theme_color": "#10111e",
+  "icons": [
+    {
+      "src": "papeleta-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "papeleta-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "papeleta-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
